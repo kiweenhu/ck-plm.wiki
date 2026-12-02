@@ -103,7 +103,7 @@ Open `plm.ckai-tech.group` and register a tenant. Nothing to install. This is th
 
 **Step 2: contact the community author for an integration license**
 
-Only the source project `CK-PLM-CreoPlugin` is public; **the plugin license must be requested separately**. Reach the author in the community, describe your use case, and we will allocate early-access slots in application order.
+**the plugin license must be requested separately**. Reach the author in the community, describe your use case, and we will allocate early-access slots in application order.
 
 **Step 3: wait for the packaged release**
 
