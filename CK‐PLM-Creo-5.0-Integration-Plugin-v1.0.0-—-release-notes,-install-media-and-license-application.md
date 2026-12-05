@@ -18,7 +18,7 @@ Let us be clear about the boundary up front: **the CK-PLM platform is open sourc
 | License seat validation | Delivered | Acquire at startup, renew before use, release on logout; blocked early when seats run out |
 | Other CAD kernels | Not scheduled | Creo 5.0 x64 only for now |
 
-![CK-PLM menu inside Creo 5.0](images/Creo集成指南-注册服务器与菜单.png)
+<img width="1466" height="791" alt="image" src="https://github.com/user-attachments/assets/08e716f6-05be-483b-b683-6eb7ecd10f17" />
 
 *Register Server, Check In / Check Out, Reference Standard Parts — all under Creo's "Common" tab. Engineers never leave the CAD window*
 
@@ -69,7 +69,7 @@ Then start Creo and drag the commands onto the "Common" tab: File → Options �
 
 For the illustrated walkthrough, see *CK-PLM Creo 5.0 Integration Plugin · Installation and User Guide* inside the package; a copy is also available in the community site's documentation center.
 
-![Batch STEP conversion](images/Creo集成指南-批量转STEP.png)
+<img width="903" height="666" alt="image" src="https://github.com/user-attachments/assets/62e841b7-3756-48d9-b876-f05ac937589f" />
 
 *Batch STEP conversion: for organizing legacy models, exporting a neutral format for server-side lightweighting*
 
