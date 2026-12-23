@@ -1,0 +1,136 @@
+# CK-PLM v0.6.0
+
+**Closing the electronic design loop: PCB layouts are now in the version repository.** When you check in a `.brd` from Allegro, the system also captures the exported board data; you can view the board online right in the browser — schematics, PCBA, and PCB layouts, the three pieces of electronic design, are now connected in the platform's object system.
+
+Meanwhile, methodology instances bring **deadlines** to gates and technical reviews: set a date on a gate, and the due dates of deliverables in the same stage follow automatically; overdue items are highlighted in red right on the panel.
+
+Baseline: v0.5.0 (2026-12-12) | Date: 2026-12-22
+
+---
+
+## What's New
+
+### PCB layouts under version control
+
+**One-step check-in**
+
+- The first check-in directly creates the PCB layout object and its initial version: binds the `.brd` source file, records the lightweight board data and PDF preview, and optionally links it to the corresponding PCBA
+- **No more "create an empty object → check out" two-step flow**, so there is no version without a file
+- Checking in after editing a checked-out copy: reuses the current working copy and unlocks it, without creating an extra version
+- The whole check-in completes in one step: if any step fails, everything rolls back and files already written to disk are cleaned up — no orphan data left behind
+- At check-in, `.brd` is required; board data and PDF are optional
+
+**Going paperless: lightweight board data registration**
+
+- Each iteration keeps only one set of lightweight data; re-uploading overwrites the old file
+- Artifacts are stored separately; download, permissions, and cleanup all use the platform's existing channels
+- **Why not reuse the schematic lightweight table**: schematics are a "multi-page browsable" structure, while a PCB layout is a single board data file — their semantics and structure differ, so keeping them separate is clearer
+
+**Online PCB layout viewing**
+
+- Entry: the "PCBA Layout" card on the PCBA detail page → a standalone page (not a modal)
+- The browser parses the board data in real time and renders with Canvas: board outline, copper layers / drill features, component outlines and pads, logical nets
+- Unrecognized graphic elements are counted as "unsupported" — **we do not pretend the render is complete**
+- When only a PDF is available, it falls back to "PDF preview" automatically; both board data and PDF can be downloaded
+- The board parser does not depend on a browser environment and can be tested automatically in isolation
+
+### Business operation log
+
+- Product lines / product models / stages / folders, parts, documents, engineering documents, ECAD schematics, classification, functional architecture, issues, soft type instances, change requests / change notices / change tasks — create / update / rename / move / delete / state transitions on all of these now leave an operation record
+- The "Recent Activity" on the home page and the "Operation Log" page can now show these actions (previously, creates and updates were invisible, and codes were often missing)
+- If writing a log entry fails, only a warning is emitted and the business operation is unaffected
+
+### Checkout list experience
+
+- The "Type" column shows the actual business type of the object (schematic / 3D model / electronic component…), instead of root type names like "engineering document / part / document"
+- "My Checkouts" no longer shows duplicates: the engineering document locked along with a schematic checkout is represented by the engineering document row only
+- The "Code" column for schematic checkouts prefers the engineering document number instead of treating the design file name as the code
+
+### Soft type "state → workflow" inheritance
+
+- If a type has no configuration of its own, the "state → workflow" config is inherited from the nearest ancestor along the type hierarchy; the type's own config still takes precedence (walks up at most 8 levels, guarding against cycles in bad data)
+
+### Gate / technical review deadlines
+
+- Gates and technical reviews support deadlines; you can set or change them by clicking the "Deadline" column in the methodology instance panel
+- **After setting, deliverable due dates in the same stage are recalculated automatically**: completion dates are derived from each deliverable's duration offset (no offset = 0 days; negative = earlier); clearing the deadline also clears those dates
+  - Deliverables are matched by **stage**; if legacy data has no stage info, the stage is looked up via the linked gate
+  - Only gates / technical reviews support setting deadlines
+- **Must not be later than the target launch date**: validated when setting / changing the deadline; conversely, changing the launch date in the series / model edit form or the target launch date entry also validates that existing deadlines do not exceed it
+- Permissions still follow **project-level team roles**: tailoring (including setting deadlines) is limited to the "Product Manager" of the series / model team, with administrators exempt
+- **Overdue display**: items that are incomplete, not tailored, and past their date show a light red row background + bold red date + an "Overdue" tag
+
+---
+
+## Improvements
+
+### Workflows and reviews
+
+- **Design approval workflow fix**: the lifecycle state written by the "Enter review" node did not exist in the standard lifecycle, so the system would reject it as an illegal transition and the workflow would get stuck at the first service node; it now uses the correct "In Review" state
+- **Structure review**: a Part and its engineering documents (3D models / drawings, etc.) can be submitted for review in the same batch
+  - Structural parts no longer start workflows on their own; the unified entry point is "Start Structure Review" on the "Product Models" tab
+  - The launch dialog supports collapsible groups ("Other models" collapsed by default)
+- **Form template consistency**: forms shipped with industry packs are marked as system defaults (cannot be deleted, can be disabled / renamed); existing tenants get the update automatically on reinstall or startup backfill
+- **Auto-created PCBA default unit is `ea`** (aligned with the BOM unit column)
+
+### Methodology instances and metrics
+
+- **Owner shows team member names**: when the team has members assigned to that role, the deliverable "Owner" prefers the member names (joined with commas); only when none are assigned does it fall back to the role name / role code
+- **Component metrics now count the whole BOM tree**: starting from the top-level items of the series / model, it recursively counts every lower-level component along the BOM instead of only direct parts — components usually sit under PCBA / assemblies, so the old rule kept reporting "Not evaluated"
+- **Broader reused-part definition**: common parts / standard parts, **or certified components**, all count as reused parts
+- Reuse gain covers **all top-level items** and merges multiple top-level BOMs (previously only a single root BOM was used)
+- Metric descriptions in industry packs are updated accordingly
+
+### UI
+
+- **Home page**: top 5 items each for Recent Visits / Recent Operations; "My Checkouts" gains Code / Type / Checkout Time columns; supports jumping to the operation log page with parameters
+- **Product line dashboard**: the stage scope hint changes with the tab; models can be filtered by checker (after filtering it shows "N models total (of M)"); model types show Chinese names; file size follows the file name
+  - Structural part rows no longer show the "Start Workflow" menu (structure reviews are started together with models on the "Product Models" tab); the BOM tab adds a hint
+- **Template configuration**: "Owner" and "Required participants" on deliverable / gate templates become searchable role dropdowns (role name + code; required participants support multi-select); deliverable gate candidates follow the gate templates of the selected stage (disabled until a stage is selected, with a hint when no templates exist); industry / methodology comes from the industry pack imported by the tenant and is read-only
+- **Version display**: product version corrected to `0.6.0`; login page / About dialog show the full version number `v0.6.0`
+- **Engineering document structure tree**: table columns stay aligned (only the first column indents with hierarchy); expands all on search
+- **Task context**: business entities show two lines by default, the rest is collapsed (structure reviews often carry dozens of components)
+- Attachment upload supports linking to the owning object
+- Part details now include the type display name and dynamic attribute values
+
+### Fixes
+
+- **Multi-tenant number collision**: two tenants archiving at the same time could hit the same number (e.g. a monthly serial number); the number uniqueness constraint is now scoped per tenant, so each tenant numbers independently without conflicts
+- **Flow designer canvas**: after selecting multiple nodes, the "drawing connector" state could get stuck and leave all node ports always visible — fixed; pointer cancel / blur also ends it properly
+- Document structure link API adds the PCB lightweight entry and a PDF first-page thumbnail
+
+---
+
+## Database Changes
+
+- New table for PCB layout lightweight data (one per iteration, overwritten on re-upload)
+- The number uniqueness constraints for engineering documents and ECAD schematics now include the tenant dimension (each tenant numbers independently, no more cross-tenant collisions)
+- Gates and technical reviews get a new "Deadline" field (empty for existing records, no impact on current data)
+
+> 📌 Database schema changes are idempotent scripts and run automatically at startup; no manual execution needed. Old unique indexes are dropped and recreated, so upgrading from v0.5.0 and restarting completes the change.
+
+---
+
+## Upgrade Notes
+
+```bash
+git pull origin master
+# rebuild backend and frontend, then restart (database schema is updated automatically)
+```
+
+- No breaking changes; no manual migration needed
+- **For existing tenants**: design approval workflow templates are deduplicated by identifier and are not overwritten on reinstall. To make "Enter review = In Review" take effect, open the design approval workflow in "Flow Design", save and redeploy it
+- Forms shipped with industry packs are upgraded to system defaults on reinstall / startup backfill (other fields you have modified are untouched)
+- Existing methodology instances default to an empty deadline (unlimited when unset); no migration needed
+
+---
+
+## Related Links
+
+- [CHANGELOG.md](https://github.com/kiweenhu/ck-plm/blob/master/CHANGELOG.md) — full version history
+- [CK-PLM Developer Getting Started](http://ckai-tech.group/docs/ck-plm-install.html) — environment setup and startup
+- [Live Demo](http://plm.ckai-tech.group/) — try it directly in the browser
+
+---
+
+**Full diff**: [v0.5.0...v0.6.0](https://github.com/kiweenhu/ck-plm/compare/v0.5.0...v0.6.0)
