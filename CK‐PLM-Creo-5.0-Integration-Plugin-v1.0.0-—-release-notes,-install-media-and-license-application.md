@@ -77,7 +77,7 @@ For the illustrated walkthrough, see *CK-PLM Creo 5.0 Integration Plugin · Inst
 
 Between the invite and this release lies the distance between "it can be demoed" and "it can be installed and used." This version closes that gap: package, checksum, licensing, documentation, troubleshooting — all in place.
 
-CK-PLM is the first open-source PLM in China, Apache 2.0, with all code on Gitee and GitHub. The Creo integration plugin is a separately released closed-source component and is not in those repositories — **the only way to get it is to find the author in the community.** This is our first step in the mechanical CAD direction; more CAD kernels will follow, but we want to get this one solid first.
+CK-PLM is open-source PLM in China, Apache 2.0, with all code on Gitee and GitHub. The Creo integration plugin is a separately released closed-source component and is not in those repositories — **the only way to get it is to find the author in the community.** This is our first step in the mechanical CAD direction; more CAD kernels will follow, but we want to get this one solid first.
 
 - Try it online: `plm.ckai-tech.group/login` (register a tenant and go)
 - Community: `ckai-tech.group` (**the only entry point for the install package and license seats**)
