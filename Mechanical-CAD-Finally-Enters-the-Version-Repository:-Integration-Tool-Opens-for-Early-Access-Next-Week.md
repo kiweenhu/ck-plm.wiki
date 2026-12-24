@@ -1,4 +1,4 @@
-## 1. First, a screenshot
+## 1. A screenshot
 
 This is a new set of menus inside Creo Parametric 5.0 — **register server, configure the local workspace, reference standard and common parts, check in 3D models, check out 3D models** — all living under Creo's "Common" tab. Engineers never have to switch to a browser.
 
@@ -88,7 +88,7 @@ This plugin puts those relations into PLM: at check-in it builds part ↔ model 
 
 **Not done yet, stated plainly**:
 
-- This is our first mechanical CAD integration and currently **supports Creo 5.0 only**; other CAD kernels are not scheduled yet
+- This is our mechanical CAD integration and currently **supports Creo 5.0 only**; other CAD kernels are not scheduled yet
 - Only the source project **`CK-PLM-CreoPlugin`** exists today; a packaged installer will be released after the early-access round closes
 - Performance on large assemblies (hundreds of parts) has not been stress-tested yet
 - Writing CAD parameter edits back to PLM attributes is not implemented
@@ -113,7 +113,7 @@ When the early-access round closes we will provide a packaged plugin. Configure 
 
 ## Final word
 
-CK-PLM is the first open-source PLM in China, Apache 2.0, with all code on Gitee and GitHub. This Creo integration is our first step in the mechanical CAD direction — more CAD kernels will follow, but we want to get this one solid first.
+CK-PLM is an open-source PLM platform from China, Apache 2.0, with all code on Gitee and GitHub. This Creo integration is a step in the mechanical CAD direction — more CAD kernels will follow, but we want to get this one solid first.
 
 - Try it online: `plm.ckai-tech.group/login`
 - Repositories: `gitee.com/ck-plm/ck-plm` / `github.com/kiweenhu/ck-plm`

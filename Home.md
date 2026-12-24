@@ -4,7 +4,7 @@
 ![Version](https://img.shields.io/badge/version-v0.5.0-brightgreen)
 ![Status](https://img.shields.io/badge/status-production--ready-success)
 
-**The first open-source PLM platform in China** — Apache 2.0, built for discrete manufacturing.
+**An open-source PLM platform from China** — Apache 2.0, built for discrete manufacturing.
 
 CK-PLM brings version control, BOM, lifecycle, engineering documents, ECAD and mechanical CAD integration into **one object system and one approval chain**.
 
@@ -35,7 +35,7 @@ CK-PLM brings version control, BOM, lifecycle, engineering documents, ECAD and m
 | Page | What's inside |
 |---|---|
 | **[CK-PLM Creo 5.0 Integration Plugin v1.0.0 — release notes, install media and license application](CK‐PLM-Creo-5.0-Integration-Plugin-v1.0.0-—-release-notes,-install-media-and-license-application)** | v1.0.0 (2026-12-01): 9 commands under Creo's "Common" tab · white-box check-in · checkout with versions · batch STEP conversion · seat validation · how to get the package and apply for a license |
-| **[Mechanical CAD Finally Enters the Version Repository](Mechanical-CAD-Finally-Enters-the-Version-Repository:-Our-First-Integration-Tool-Opens-for-Early-Access-Next-Week)** | The early-access announcement: why check-in must be a white box, and what the first integration tool does |
+| **[Mechanical CAD Finally Enters the Version Repository](Mechanical-CAD-Finally-Enters-the-Version-Repository:-Integration-Tool-Opens-for-Early-Access-Next-Week)** | The early-access announcement: why check-in must be a white box, and what the integration tool does |
 
 Platform documentation (installation, architecture, release notes) lives in the [main repository](https://github.com/kiweenhu/ck-plm).
 
